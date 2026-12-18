@@ -1,35 +1,29 @@
-
-// Задание 1. Создайте класс Book.
-// Конструктор принимает название книги и автора.
-// Сохраните оба значения в свойствах объекта.
-//
-// Реализуйте методы:
-// 1. getInfo() — возвращает название книги и автора.
-// 2. changeTitle(newTitle) — изменяет название книги.
-
+// Задание 1.
 class Book {
     constructor(title, author) {
         this.title = title;
-        // Создайте свойство для автора
+        this.author = author;
     }
 
-    // Добавьте два метода
+    getInfo() {
+        return `${this.title} — ${this.author}`;
+    }
+
+    changeTitle(newTitle) {
+        this.title = newTitle;
+    }
 }
 
-
-// Задание 2. Создайте класс EBook.
-// Унаследуйте его от класса Book с помощью extends.
-// Конструктор дополнительно принимает format.
-// Используйте super() для вызова конструктора родителя.
-// Добавьте метод getFileName(), который возвращает
-// название книги с форматом файла.
-
-class EBook {
+// Задание 2.
+class EBook extends Book {
     constructor(title, author, format) {
-        // Ваш код здесь
+        super(title, author);
+        this.format = format;
     }
 
-    // Ваш метод здесь
+    getFileName() {
+        return `${this.title}.${this.format}`;
+    }
 }
 
 module.exports = { Book, EBook };
